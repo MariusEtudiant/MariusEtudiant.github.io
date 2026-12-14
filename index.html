@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Marius Casamian · Data and Markets</title>
-<meta name="description" content="Marius Casamian: data pipelines, BI and markets analysis. Projects, results and contact.">
+<title>Marius Casamian, machine learning</title>
+<meta name="description" content="Marius Casamian: machine learning projects with time-aware validation, models served by an API, and data competition results.">
 <style>
   :root {
     --bg: #f7f6f3; --surface: #ffffff; --border: #e4e2dc;
@@ -59,17 +59,17 @@
 <main>
   <header>
     <h1>Marius Casamian</h1>
-    <p class="tagline">I build data pipelines end to end, from API collection to models, dashboards
-      and decisions. Bachelor's degree in Artificial Intelligence, operations experience at an
-      international airport, a strong interest in markets.</p>
-    <span class="badge">Open to VIE positions from December 2026 · data, BI, markets</span>
+    <p class="tagline">Freelance data scientist, working remotely. I train machine learning models and check them the way they will be used:
+      validation split by time, metrics chosen for the decision, a model served by an API and
+      monitored for drift. Bachelor's degree in Artificial Intelligence, Université Côte d'Azur.</p>
+    <span class="badge">Looking for a junior machine learning role, available now</span>
     <div class="links">
       <a href="https://github.com/MariusEtudiant">GitHub</a>
       <a href="https://www.linkedin.com/in/marius-casamian-a03b7926a">LinkedIn</a>
-      <a href="mailto:marius.casamian06@gmail.com">marius.casamian06@gmail.com</a>
-      <span style="color:var(--muted)">Nice, France · French, English, Spanish</span>
+      <a href="mailto:marius.ai.contact@gmail.com">marius.ai.contact@gmail.com</a>
+      <span style="color:var(--muted)">Nice, France. French (native), English (TOEIC 810), Spanish</span>
     </div>
-    <div class="stack">Python · SQL · dbt · DuckDB · Power BI (DAX) · FastAPI · Excel · Git and GitHub Actions · Java</div>
+    <div class="stack">Python, scikit-learn, PyTorch, LightGBM, pandas, SQL, FastAPI, Git and GitHub Actions, dbt, Power BI, Java</div>
   </header>
 
   <section>
@@ -77,17 +77,48 @@
 
     <article class="project">
       <div>
-        <h3>Hedging a crypto OTC clip</h3>
-        <p>What it costs to hedge a 1–10 M$ BTC or ETH block on Binance, Coinbase and Kraken, and
-          when. Live order book snapshots every minute, six months of 1-minute history, and an
-          Excel pricer with live formulas.</p>
-        <p class="result">Routing a 5 M$ clip across three venues halves its cost; New York open is
-          the only real liquidity peak; each venue follows its home time zone.</p>
-        <div class="tags"><span>Python</span><span>Excel</span><span>REST APIs</span><span>Market microstructure</span></div>
-        <div class="more"><a href="https://github.com/MariusEtudiant/otc-execution-cost">Code and findings →</a></div>
+        <h3>Which e-commerce customers will buy again within 90 days</h3>
+        <p>Real invoices from an online retailer (Online Retail II, 1 million lines, 5,875
+          customers). Features are computed only from purchases before each monthly cutoff, and a
+          test checks it. Models are chosen on March 2011, then evaluated once on September 2011.
+          The chosen model is served by FastAPI, and a monthly job tracks its AUC and the drift of
+          each feature.</p>
+        <p class="result">Test ROC AUC 0.80. Of the 20% of customers ranked highest, 83% buy again,
+          against 43% on average and 74% with a recency rule. The drift check flagged two features
+          that lengthen with the data history.</p>
+        <div class="tags"><span>scikit-learn</span><span>Time-based validation</span><span>FastAPI</span><span>Drift monitoring</span><span>GitHub Actions</span></div>
+        <div class="more"><a href="https://github.com/MariusEtudiant/ecommerce-repurchase">Code and findings</a></div>
       </div>
-      <img src="https://raw.githubusercontent.com/MariusEtudiant/otc-execution-cost/main/reports/liquidity_clock.png"
-           alt="Median traded volume per minute by hour, weekdays and weekends, BTC and ETH" loading="lazy">
+      <img src="assets/repurchase_calibration.png"
+           alt="Calibration curve on the test set: predicted against observed repurchase rate" loading="lazy">
+    </article>
+
+    <article class="project">
+      <div>
+        <h3>ANNITIA Challenge 2026: liver disease risk</h3>
+        <p>Survival models ranking patients with MASLD by their risk of a major hepatic event and of
+          death, from up to 22 visits of non-invasive tests and biomarkers. Leak-proof feature
+          engineering with automatic checks, and an ensemble of survival boosting, Cox and
+          multi-horizon LightGBM models.</p>
+        <p class="result">Public leaderboard C-index 0.9135; found and documented an ordering
+          artefact in the test file worth 0.929.</p>
+        <div class="tags"><span>Survival analysis</span><span>scikit-survival</span><span>LightGBM</span><span>Health data</span></div>
+        <div class="more"><a href="https://github.com/MariusEtudiant/annitia-masld-survival">Code and findings</a></div>
+      </div>
+      <img src="assets/annitia_importance.png"
+           alt="Permutation importance for the hepatic endpoint, led by FibroScan liver stiffness" loading="lazy">
+    </article>
+
+    <article class="project noimg">
+      <div>
+        <h3>PRC Data Challenge 2026, EUROCONTROL and OpenSky</h3>
+        <p>Predicting taxi-out times at ten European airports from 4 million flight movements,
+          weather and ADS-B surface tracks. The take-off time is known, so the task is to rebuild
+          the off-block time: a two-stage model detects schedule copies, then regresses the rest.</p>
+        <p class="result">96th of 242 teams, RMSE 282 s.</p>
+        <div class="tags"><span>Python</span><span>LightGBM</span><span>ADS-B</span><span>Large datasets</span></div>
+        <div class="more"><a href="https://github.com/MariusEtudiant/prc-data-challenge-2026">Code</a></div>
+      </div>
     </article>
 
     <article class="project">
@@ -99,38 +130,25 @@
         <p class="result">Battery swaps happen after the evening demand peak: 88% of them between
           20h and 2h in Nice.</p>
         <div class="tags"><span>dbt</span><span>DuckDB</span><span>Power BI</span><span>FastAPI</span><span>GitHub Actions</span></div>
-        <div class="more"><a href="https://github.com/MariusEtudiant/yego-nice-ops">Code and findings →</a></div>
+        <div class="more"><a href="https://github.com/MariusEtudiant/yego-nice-ops">Code and findings</a></div>
       </div>
       <img src="https://raw.githubusercontent.com/MariusEtudiant/yego-nice-ops/master/docs/web_app.jpg"
            alt="Web app with KPIs, a zone map of Nice and the fleet status by hour" loading="lazy">
     </article>
 
-    <article class="project noimg">
-      <div>
-        <h3>PRC Data Challenge 2026 · EUROCONTROL &amp; OpenSky</h3>
-        <p>Predicting taxi-out times at ten European airports from 4 million flight movements,
-          weather and ADS-B surface tracks. The take-off time is known, so the task is to rebuild
-          the off-block time: a two-stage model detects schedule copies, then regresses the rest.</p>
-        <p class="result">96th of 242 teams, RMSE 282 s.</p>
-        <div class="tags"><span>Python</span><span>LightGBM</span><span>ADS-B</span><span>Large datasets</span></div>
-        <div class="more"><a href="https://github.com/MariusEtudiant/prc-data-challenge-2026">Code →</a></div>
-      </div>
-    </article>
-
     <article class="project">
       <div>
-        <h3>ANNITIA Challenge 2026 · liver disease risk</h3>
-        <p>Survival models ranking patients with MASLD by their risk of a major hepatic event and of
-          death, from up to 22 visits of non-invasive tests and biomarkers. Leak-proof feature
-          engineering with automatic checks, and an ensemble of survival boosting, Cox and
-          multi-horizon LightGBM models.</p>
-        <p class="result">Public leaderboard C-index 0.9135; found and documented an ordering
-          artefact in the test file worth 0.929.</p>
-        <div class="tags"><span>Survival analysis</span><span>scikit-survival</span><span>LightGBM</span><span>Health data</span></div>
-        <div class="more"><a href="https://github.com/MariusEtudiant/annitia-masld-survival">Code and findings →</a></div>
+        <h3>Hedging a crypto OTC clip</h3>
+        <p>What it costs to hedge a 1 to 10 M$ BTC or ETH block on Binance, Coinbase and Kraken, and
+          when. Live order book snapshots every minute, six months of 1-minute history, and an
+          Excel pricer with live formulas.</p>
+        <p class="result">Routing a 5 M$ clip across three venues halves its cost; New York open is
+          the only real liquidity peak; each venue follows its home time zone.</p>
+        <div class="tags"><span>Python</span><span>Excel</span><span>REST APIs</span><span>Market microstructure</span></div>
+        <div class="more"><a href="https://github.com/MariusEtudiant/otc-execution-cost">Code and findings</a></div>
       </div>
-      <img src="assets/annitia_importance.png"
-           alt="Permutation importance for the hepatic endpoint, led by FibroScan liver stiffness" loading="lazy">
+      <img src="https://raw.githubusercontent.com/MariusEtudiant/otc-execution-cost/main/reports/liquidity_clock.png"
+           alt="Median traded volume per minute by hour, weekdays and weekends, BTC and ETH" loading="lazy">
     </article>
 
     <article class="project">
@@ -144,7 +162,7 @@
              alt="Two-lane road with vehicles, obstacles, a traffic light and planned routes"
              loading="lazy" style="margin-bottom:12px">
         <div class="tags"><span>Java</span><span>JavaFX</span><span>BDI agents</span><span>MDP</span><span>TweetyProject</span></div>
-        <div class="more"><a href="https://github.com/MariusEtudiant/Multi-Agent-Traffic-Simulation">Code and previews →</a></div>
+        <div class="more"><a href="https://github.com/MariusEtudiant/Multi-Agent-Traffic-Simulation">Code and previews</a></div>
       </div>
       <img src="assets/bdi_dung_graph.png"
            alt="Dung argumentation graph for the choice of transport mode" loading="lazy">
@@ -152,56 +170,62 @@
 
     <div class="grid2">
       <div class="card">
-        <h3><a href="https://github.com/MariusEtudiant/no-second-guessing">No Second Guessing · petrophysics</a></h3>
-        <div class="meta">Python · lasio · well logs</div>
+        <h3><a href="https://github.com/MariusEtudiant/no-second-guessing">No Second Guessing: petrophysics</a></h3>
+        <div class="meta">Python, lasio, well logs</div>
         <p>Deterministic interpretation of 800 wells: a curve resolver for messy log names and units,
           Archie saturation, about 25 physics gates, and four signatures that flagged 343 trap wells.
           Leaderboard score 34.12.</p>
       </div>
       <div class="card">
         <h3><a href="https://github.com/MariusEtudiant/RobotiqueRL">Q-learning vs the exact optimum</a></h3>
-        <div class="meta">Python · reinforcement learning</div>
+        <div class="meta">Python, reinforcement learning</div>
         <p>A Q-learning agent checked cell by cell against value iteration: it reaches the base from
           99% of cells, but follows an optimal path from only 75%.</p>
       </div>
       <div class="card">
         <h3><a href="https://github.com/MariusEtudiant/African-Credit-Scoring-Challenge">Loan default prediction</a></h3>
-        <div class="meta">LightGBM · Optuna · imbalanced data</div>
+        <div class="meta">LightGBM, Optuna, imbalanced data</div>
         <p>1.8% defaults: F1 of 0.89 on validation, 0.71 on the leaderboard, where a new country
           appears. Resampling did not help.</p>
       </div>
       <div class="card">
         <h3><a href="https://github.com/MariusEtudiant/Spam-Detector">SMS spam detection</a></h3>
-        <div class="meta">NLP · scikit-learn · XGBoost</div>
+        <div class="meta">NLP, scikit-learn, XGBoost</div>
         <p>Seven classifiers compared on 5,572 messages; a linear SVM leads with an F1 of 0.95 and a
           ROC AUC of 0.997.</p>
       </div>
     </div>
     <p style="color:var(--muted); font-size:15px; margin-top:14px">Also:
-      <a href="https://github.com/MariusEtudiant/Transformer-RNN-MachineTranslation">English–French Transformer</a> ·
-      <a href="https://github.com/MariusEtudiant/ML-Duplicate-Bug-Report-Ellipse">duplicate bug reports</a> ·
-      <a href="https://github.com/MariusEtudiant/Prediction-Loan-Approval">loan approval</a> ·
-      <a href="https://numer.ai/~m1000">Numerai tournament</a></p>
+      <a href="https://github.com/MariusEtudiant/Transformer-RNN-MachineTranslation">English to French Transformer in PyTorch</a>,
+      <a href="https://github.com/MariusEtudiant/ML-Duplicate-Bug-Report-Ellipse">duplicate bug reports</a>,
+      <a href="https://github.com/MariusEtudiant/Prediction-Loan-Approval">loan approval in PyTorch</a>.</p>
   </section>
 
   <section>
     <h2>Experience</h2>
     <div class="grid2">
       <div class="card">
-        <h3>Nice Côte d'Azur Airport · Operations control centre</h3>
-        <div class="meta">Operational Resource Manager · Jan.–Apr. 2026</div>
+        <h3>Freelance data scientist</h3>
+        <div class="meta">ComeUp and Upwork, competitions, Numerai. Remote, 2025 to 2026</div>
+        <p>Data science work for clients through ComeUp and Upwork, fully remote. Competitions on real data: PRC Data Challenge 2026 (96th of 242 teams), ANNITIA 2026
+          (C-index 0.9135), No Second Guessing (34.12), African Credit Scoring on Zindi. Models
+          submitted to the <a href="https://numer.ai/~m1000">Numerai tournament</a>.</p>
+      </div>
+      <div class="card">
+        <h3>Nice Côte d'Azur Airport, operations control centre</h3>
+        <div class="meta">Operational Resource Manager, January to April 2026</div>
         <p>Real-time resource allocation under delays and disruptions, coordination with the control
           tower, consistency checks on data from several systems.</p>
       </div>
       <div class="card">
-        <h3>VosCours &amp; Anacours</h3>
-        <div class="meta">AI &amp; Mathematics Tutor · 2024–2026</div>
+        <h3>VosCours and Anacours</h3>
+        <div class="meta">AI and mathematics tutor, 2024 to 2026</div>
         <p>Private lessons in mathematics and artificial intelligence: explaining technical concepts
           to students without the vocabulary, and adapting to each one.</p>
       </div>
       <div class="card">
         <h3>Crédit Coopératif</h3>
-        <div class="meta">Banking Assistant · 2023</div>
+        <div class="meta">Banking assistant, 2023</div>
         <p>Entry and verification of financial information in client files, under strict procedures.</p>
       </div>
     </div>
@@ -211,13 +235,23 @@
     <h2>Certifications</h2>
     <div class="grid2">
       <div class="card">
-        <h3>TOEIC Listening &amp; Reading · 810 / 990</h3>
-        <div class="meta">ETS · June 2026 · valid until June 2028</div>
+        <h3>EU AI Act</h3>
+        <div class="meta">European regulation on artificial intelligence</div>
+        <p>Risk categories, obligations for providers and deployers of AI systems.</p>
+      </div>
+      <div class="card">
+        <h3>GDPR, CNIL certificate</h3>
+        <div class="meta">Commission nationale de l'informatique et des libertés</div>
+        <p>Personal data protection rules applied to data projects.</p>
+      </div>
+      <div class="card">
+        <h3>TOEIC Listening and Reading: 810 / 990</h3>
+        <div class="meta">ETS, June 2026, valid until June 2028</div>
         <p>Listening 465 / 495, Reading 345 / 495.</p>
       </div>
       <div class="card">
-        <h3><a href="https://www.hackerrank.com/certificates/163843ae0288">HackerRank · SQL (Advanced)</a></h3>
-        <div class="meta">HackerRank skill certification · October 2026</div>
+        <h3><a href="https://www.hackerrank.com/certificates/163843ae0288">HackerRank SQL (Advanced)</a></h3>
+        <div class="meta">HackerRank skill certification, October 2026</div>
         <p>Certificate ID 163843AE0288, verifiable online.</p>
       </div>
     </div>
@@ -226,13 +260,13 @@
   <section>
     <h2>Education</h2>
     <ul class="compact">
-      <li><strong>Bachelor's degree in Artificial Intelligence</strong>, Université Côte d'Azur, 2022–2025:
+      <li><strong>Bachelor's degree in Artificial Intelligence</strong>, Université Côte d'Azur, 2021 to 2024:
         statistics, databases and SQL, machine learning, multi-agent systems.</li>
-      <li><strong>Bachelor's degree in Mathematics</strong> (2nd year), Université Côte d'Azur, 2025–2026.</li>
+      <li><strong>Bachelor's degree in Mathematics</strong> (2nd year), Université Côte d'Azur, 2024 to 2025.</li>
     </ul>
   </section>
 
-  <footer>Marius Casamian · Nice, France</footer>
+  <footer>Marius Casamian, Nice, France</footer>
 </main>
 </body>
 </html>
